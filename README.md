@@ -6,7 +6,7 @@
 
   [![Build Status](https://github.com/SergioBenitez/yansi/workflows/CI/badge.svg)](https://github.com/SergioBenitez/yansi/actions)
   [![Current Crates.io Version](https://img.shields.io/crates/v/yansi.svg)](https://crates.io/crates/yansi)
-  [![Documentation](https://docs.rs/yansi/badge.svg)](https://docs.rs/yansi)
+  [![Documentation](https://img.shields.io/docsrs/yansi/latest)](https://docs.rs/yansi)
 </div>
 
 ## Usage

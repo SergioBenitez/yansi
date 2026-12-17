@@ -49,7 +49,6 @@ macro_rules! constructor {
         )]
         /// ```
         #[inline]
-        $(#[$pattr])*
         $($q)* fn $prop(self: $r $($(,$a: $T)+)?) -> $R {
             let v = $V $(($($a),*))?;
             self.apply(crate::style::Application::$p(v))

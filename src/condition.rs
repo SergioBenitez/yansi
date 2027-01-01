@@ -339,12 +339,18 @@ pub fn env_set_or(name: &str, default: bool) -> bool {
     std::env::var_os(name).map_or(default, |v| v != "0")
 }
 
+/// Returns `true` if the environment variable `name` is present and non-empty.
+#[cfg(feature = "detect-env")]
+pub fn env_non_empty(name: &str) -> bool {
+    std::env::var_os(name).map_or(false, |v| !v.is_empty())
+}
+
 conditions! { feature = "detect-env"
     env_set_or("CLICOLOR_FORCE", false) || env_set_or("CLICOLOR", true),
         CLICOLOR: clicolor,
         CLICOLOR_LIVE: clicolor_live,
 
-    !env_set_or("NO_COLOR", false),
+    !env_non_empty("NO_COLOR"),
         YES_COLOR: no_color,
         YES_COLOR_LIVE: no_color_live,
 }
